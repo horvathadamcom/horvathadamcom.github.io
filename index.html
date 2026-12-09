@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Your Name – Photographer</title>
+<title>Adam Horvath – Photographer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Professional photographer: weddings, events, food, interiors and sports.">
+<meta name="description" content="Photographer based in Budapest: commercial, weddings, events, food, architecture and sports.">
 <style>
 :root{--bg:#fff;--ink:#111;--mute:#777;--line:#e4e4e4;--ph:#eee}
 @media (prefers-color-scheme:dark){:root{--bg:#121212;--ink:#f1f1f1;--mute:#999;--line:#2b2b2b;--ph:#1d1d1d}}
@@ -25,9 +25,6 @@ h1{font-size:15px;font-weight:600;margin-bottom:6px}
 .gallery{display:flex;gap:6px;align-items:flex-start}
 .gallery .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .gallery button{display:block;width:100%;margin:0;padding:0;border:0;background:var(--ph);cursor:zoom-in}
-#pv{position:fixed;z-index:5;display:none;pointer-events:none;background:var(--bg);box-shadow:0 12px 40px rgba(0,0,0,.4)}
-#pv.on{display:block}
-#pv img{display:block;max-width:min(560px,50vw);max-height:72vh}
 .gallery img{display:block;width:100%;height:auto}
 .empty-note{padding:24px;border:1px dashed var(--line);color:var(--mute);max-width:60ch}
 .prose{max-width:60ch;font-size:17px;line-height:1.75}
@@ -70,14 +67,14 @@ footer ul{list-style:none;padding:0;display:flex;gap:18px}
    List the file names below. Resize photos to about 2000 px on the long edge.
    Home slideshow works best with landscape photos. */
 const SITE = {
-  name: "Your Name",
-  email: "hello@yourdomain.com",
+  name: "ADAMHORVATH",
+  email: "info@horvathadam.com",
   phone: "",
   links: { Instagram: "", Facebook: "", LinkedIn: "", Vimeo: "" },   // leave empty to hide
   home: [],   // e.g. ["1.jpg","2.jpg","3.jpg"]  ->  images/home/1.jpg ...
   bio: [
-    "I’m a photographer working across weddings, events, food, interiors and sports, based in Budapest.",
-    "I first held a camera (my father's 2Mpix Nikon) when I got injured while skateboarding, I was around 12. Taking photos of my friends skateboarding immediately resonated with me and my father seeing that photography really interests me, got my first film camera a Nikon F60 for my birthday. A few years passed and got my first commision from Hungary's premier action sports magazine, OFFLINE sports mag at the age of 16. After graduating, I started to work for Mark Viszlay, a fashion photographer, as one of his assistants. In the studio I learnt the commercial side of photography which I still love and adore.",
+    "I’m a photographer based in Budapest, working across commercial, weddings, events, food, architecture and sports.",
+    "I first held a camera (my father’s 2Mpix Nikon) when I got injured while skateboarding, I was around 12. Taking photos of my friends skateboarding immediately resonated with me and my father seeing that photography really interests me, got my first film camera a Nikon F60 for my birthday. A few years passed and got my first commission from Hungary’s premier action sports magazine, OFFLINE sports mag at the age of 16. After graduating, I started to work for Mark Viszlay, a fashion photographer, as one of his assistants. In the studio I learnt the commercial side of photography which I still love and adore.",
     "To book a date or ask about a project, send me a message."
   ],
   sections: {
@@ -142,7 +139,7 @@ function contact() {
 }
 
 /* Gallery: photo 1, 2, 3 ... go across the columns left to right, then start the next row */
-const colsFor = () => innerWidth >= 1200 ? 6 : innerWidth >= 700 ? 5 : 3;   // columns: wide / desktop / phone
+const colsFor = () => innerWidth >= 1200 ? 5 : innerWidth >= 700 ? 4 : 3;   // columns: wide / desktop / phone
 let laidCols = 0;
 function layout() {
   const g = view.querySelector(".gallery");
@@ -194,32 +191,6 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowRight") show(idx + 1);
 });
 
-/* Hover preview (mouse devices only; phones and tablets just tap to open) */
-if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
-  const pv = document.createElement("div");
-  pv.id = "pv";
-  pv.innerHTML = '<img alt="">';
-  document.body.appendChild(pv);
-  const pvImg = pv.firstChild;
-  let pvFor = null;
-  const hide = () => { pv.classList.remove("on"); pvFor = null; };
-  view.addEventListener("mousemove", e => {
-    const b = e.target.closest(".gallery button");
-    if (!b || lb.classList.contains("on")) return hide();
-    if (pvFor !== b) { pvFor = b; pvImg.src = b.querySelector("img").src; }
-    pv.classList.add("on");
-    const w = pv.offsetWidth, h = pv.offsetHeight, m = 18;
-    let x = e.clientX + m, y = e.clientY + m;
-    if (x + w > innerWidth - 8) x = e.clientX - w - m;
-    if (y + h > innerHeight - 8) y = innerHeight - h - 8;
-    pv.style.left = Math.max(8, x) + "px";
-    pv.style.top = Math.max(8, y) + "px";
-  });
-  view.addEventListener("mouseleave", hide);
-  view.addEventListener("click", hide);
-  addEventListener("scroll", hide, { passive: true });
-  addEventListener("hashchange", hide);
-}
 </script>
 </body>
 </html>
